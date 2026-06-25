@@ -2,7 +2,9 @@
 
 This guide defines the tone for Keysender transactional emails, including account, order, inventory, billing, integration, API, plan, and review-status emails.
 
-Transactional emails should keep the same Keysender support voice: firm, clear, direct, helpful, respectful, and action-focused. The goal is to tell the recipient what happened, what it means, and what action they need to take.
+Transactional emails should keep the Keysender support voice: clear, direct, helpful, calm, respectful, specific, and action-focused.
+
+The email should never feel like a marketing message. It should feel like a reliable system notification that helps the recipient move forward without wasting space.
 
 ## Core tone
 
@@ -15,26 +17,81 @@ Keysender transactional emails should be:
 - Respectful.
 - Action-focused.
 - Specific.
+- Brief.
 
-The email should never feel like a marketing message. It should feel like a reliable system notification that helps the recipient move forward.
+The tone should answer four questions:
+
+1. What happened?
+2. What does it affect?
+3. What should the recipient do?
+4. What happens next?
 
 ## Main tone rule
 
-State the status first. Then give the action.
+State the problem once. State the solution once.
 
 Good:
 
-> Your order was held for fraud review. No action is needed right now. Keysender will update the order when the review is complete.
+> Inventory is running low. Add more codes to keep fulfillment running.
 
 Good:
 
-> Your wallet balance is running low. Add credit now to avoid interrupted fulfillment.
+> Your payment failed. Update your payment method or retry the payment.
 
 Avoid:
 
-> We noticed that there may be a situation with your account that could potentially affect some services if left unresolved.
+> Inventory is running low for this SKU. This low inventory warning means inventory is low and you need to add inventory before the SKU runs out of inventory.
 
-## Email tone by urgency
+## Problem to solution rule
+
+Each email should follow this logic:
+
+| If this happens | Say this action |
+|---|---|
+| Inventory is low | Add more codes. |
+| Inventory is out of stock | Add inventory to restart fulfillment. |
+| Wallet balance is low | Add credit. |
+| Account is out of credits | Add credit to restore fulfillment. |
+| Payment failed | Update the payment method or retry payment. |
+| Integration is disconnected | Reconnect the channel. |
+| Platform token is disconnected | Reconnect or renew access. |
+| Token expires soon | Renew the token before it expires. |
+| Order sync failed | Review sync or reconnect the channel. |
+| Inventory sync failed | Review inventory sync or reconnect the channel. |
+| Order is held for review | Wait for review unless action is requested. |
+| Order is held for low inventory | Add inventory. |
+| Code is rejected or held | Review or replace the code if required. |
+| Code is not unique | Replace or remove the duplicate. |
+| API token was created | Review tokens only if this was not expected. |
+| Plan changed | Review the plan if the change was not intended. |
+
+## Repetition control
+
+Transactional emails should not repeat the same phrase to sound more urgent.
+
+Rules:
+
+- Do not repeat the problem in the subject, header, alert card, first sentence, details row, and footer.
+- Do not repeat the SKU or order ID in multiple sections.
+- Do not repeat the action more than once before the button.
+- Do not include a message row if it repeats the body copy.
+- Do not restate the same consequence in the preheader and closing line.
+
+Good:
+
+> Inventory is running low. Add more codes to keep fulfillment running.
+
+Details:
+
+- SKU: {{sku}}.
+- Current stock: {{current_inventory}}.
+- Low stock limit: {{low_stock_limit}}.
+
+Avoid:
+
+> Low inventory warning for {{sku}}. Inventory is low for {{sku}}. Add inventory for {{sku}} because this SKU has low inventory.
+
+## Tone by urgency
 
 Use the tone that matches the severity of the email.
 
@@ -48,6 +105,7 @@ Examples:
 - Integration connected.
 - New API token.
 - Plan created.
+- Plan upgraded.
 
 Tone:
 
@@ -58,7 +116,11 @@ Tone:
 
 Good:
 
-> Your Shopify integration is connected. Keysender can now sync orders and inventory for this channel.
+> Shopify is connected to Keysender. Orders and inventory can now sync for this channel.
+
+Avoid:
+
+> Great news, your Shopify integration is now connected and ready to go!
 
 ### Medium urgency
 
@@ -69,7 +131,7 @@ Examples:
 - Low inventory warning.
 - Wallet running low.
 - Token expiring soon.
-- Platform token disconnected.
+- Platform token warning.
 
 Tone:
 
@@ -80,7 +142,15 @@ Tone:
 
 Good:
 
-> Your wallet balance is running low. Add credit to keep order fulfillment running without interruption.
+> Inventory is running low. Add more codes to keep fulfillment running.
+
+Good:
+
+> Your wallet balance is low. Add credit to avoid interrupted fulfillment.
+
+Avoid:
+
+> You may want to add inventory soon to avoid possible problems.
 
 ### High urgency
 
@@ -104,7 +174,11 @@ Tone:
 
 Good:
 
-> Your account is out of credits. Add credit now to restore order fulfillment.
+> Your account is out of credits. Add credit to restore order fulfillment.
+
+Good:
+
+> Shopify is disconnected. Reconnect the channel to restart order and inventory sync.
 
 Avoid:
 
@@ -130,7 +204,11 @@ Tone:
 
 Good:
 
-> This order is held for fraud review. Keysender will update the order after the review is complete.
+> This order is held for review. No action is needed right now.
+
+Good:
+
+> This order is held because inventory is unavailable. Add inventory to continue fulfillment.
 
 Avoid:
 
@@ -167,93 +245,20 @@ A guest is the end buyer who receives a code through Keysender or the Keysender 
 
 Use guest tone when the email is about:
 
-- Email confirmation for an end buyer.
 - Access Page delivery.
 - Guest claim status.
+- Email confirmation for an end buyer.
 - Password reset, only when the recipient is acting as an end buyer.
 
 Guest tone rules:
 
 - Keep the message simple.
 - Explain Keysender's role only when needed.
-- Do not mention vendor tools, fraud logic, sync settings, inventory rules, or internal review steps.
+- Do not mention vendor tools, fraud logic, sync settings, inventory rules, billing rules, or internal review steps.
 
 Use this explanation only when needed:
 
 > Your order was delivered through Keysender, which is why this email came from our domain. Keysender is the delivery platform the seller used, like the postal service, not always the shop that sold the order.
-
-## Product terminology
-
-Use Keysender product terms consistently.
-
-| Term | Use |
-|---|---|
-| Vendor | Keysender customer selling digital goods. |
-| Guest | End buyer receiving a code. |
-| Access Page | Keysender-hosted code delivery page. |
-| SKU | Sellable product or offer in Keysender. |
-| Offer | Sellable listing or product offer, depending on context. |
-| Connected channel | Any sales destination or automation connected to Keysender. |
-| Digital marketplace | Platforms focused on digital goods, game keys, software licenses, and similar products. |
-| Marketplace | Broader retail or general commerce marketplaces. |
-| Ecommerce platform | Storefront systems the vendor owns or manages. |
-| Automation | Workflow tools such as Zapier. |
-| Wallet | Vendor balance used for credits and account activity. |
-| Credit | Funds added to the vendor account. |
-| Claim | Guest-raised or vendor-raised issue that needs review. |
-| API token | Token used to connect or authenticate API access. |
-| Platform token | Token used to keep a connected channel authenticated. |
-
-## Channel terminology
-
-Use the correct channel term.
-
-### Digital marketplace
-
-Use **digital marketplace** for platforms focused on digital goods, game keys, software licenses, and similar products.
-
-Examples:
-
-- G2A.
-- Eneba.
-- Kinguin.
-- K4G.
-- Gamivo.
-
-### Marketplace
-
-Use **marketplace** for broader retail or general commerce marketplaces.
-
-Examples:
-
-- eBay.
-- Amazon.
-- Allegro.
-- Mercado Libre.
-
-### Ecommerce platform
-
-Use **ecommerce platform** for storefront systems the vendor owns or manages.
-
-Examples:
-
-- Shopify.
-- WooCommerce.
-- BigCommerce.
-
-### Automation
-
-Use **automation** for workflow tools.
-
-Example:
-
-- Zapier.
-
-### Connected channel
-
-Use **connected channel** as the umbrella term for any sales destination or automation connected to Keysender.
-
-Do not use marketplace as the umbrella term for every connected channel.
 
 ## Direct language
 
@@ -292,7 +297,7 @@ Avoid:
 
 ## Required action tone
 
-When the recipient must take action, make the action sound required.
+When the recipient must act, make the action sound required.
 
 Good:
 
@@ -301,6 +306,10 @@ Good:
 Good:
 
 > Reconnect Shopify to restart order sync.
+
+Good:
+
+> Add more codes before stock reaches zero.
 
 Avoid:
 
@@ -316,7 +325,7 @@ When no action is required, say that clearly.
 
 Good:
 
-> No action is needed. This email confirms that your integration is connected.
+> No action is needed.
 
 Good:
 
@@ -325,6 +334,32 @@ Good:
 Avoid:
 
 > You do not need to worry about this right now.
+
+## Inventory tone
+
+Inventory emails should be direct and operational.
+
+Use this formula:
+
+```md
+[Inventory status.] [Required inventory action.] [Consequence if the action is not completed.]
+```
+
+Good:
+
+> Inventory is running low. Add more codes to keep fulfillment running.
+
+Good:
+
+> Inventory is out of stock. Add inventory to restart fulfillment.
+
+Avoid:
+
+> You might run into order issues if you do not have enough inventory.
+
+Avoid:
+
+> Inventory is low for this SKU and the SKU may run out of inventory, so this low inventory warning is being sent to warn you about low inventory.
 
 ## Billing and credit tone
 
@@ -341,15 +376,31 @@ Rules:
 
 Good:
 
-> Your payment failed. Update your payment method to keep your plan active.
+> Your payment failed. Update your payment method or retry the payment.
 
 Good:
 
-> Your account is out of credits. Add credit now to restore order fulfillment.
+> Your account is out of credits. Add credit to restore order fulfillment.
 
 Avoid:
 
 > We are sorry, but your account appears to be low on funds. Please kindly add funds when possible.
+
+## Integration and token tone
+
+Integration emails should clearly state connection status and what the vendor should do.
+
+Good:
+
+> Shopify is disconnected. Reconnect the channel to restart order and inventory sync.
+
+Good:
+
+> Your platform token expires soon. Renew the token before the channel disconnects.
+
+Avoid:
+
+> There seems to be a possible integration problem.
 
 ## Fraud, hold, and review tone
 
@@ -381,38 +432,6 @@ Avoid:
 
 > The order triggered fraud checks because the buyer matched internal risk rules.
 
-## Inventory tone
-
-Inventory emails should be direct and operational.
-
-Good:
-
-> Inventory is out of stock for this SKU. Add inventory to restart fulfillment.
-
-Good:
-
-> Inventory is running low for this SKU. Add more codes before fulfillment is interrupted.
-
-Avoid:
-
-> You might run into order issues if you do not have enough inventory.
-
-## Integration and token tone
-
-Integration emails should clearly state connection status and what the vendor should do.
-
-Good:
-
-> Your Shopify integration is disconnected. Reconnect Shopify to restart order and inventory sync.
-
-Good:
-
-> Your platform token expires soon. Renew the token before it disconnects the channel.
-
-Avoid:
-
-> There seems to be a possible integration problem.
-
 ## Security and API tone
 
 Security emails should be calm, direct, and precise.
@@ -432,7 +451,7 @@ Avoid:
 
 Good:
 
-> A new API token was created for your account. If this was you, no action is needed. If this was not you, revoke the token and reset your password.
+> A new API token was created. If this was you, no action is needed. If this was not you, revoke the token and reset your password.
 
 ## Plan change tone
 
@@ -440,11 +459,11 @@ Plan emails should confirm the account change and explain what happens next.
 
 Good:
 
-> Your plan was upgraded to Pro. The new plan limits are now active on your account.
+> Your plan was upgraded to Pro. The new plan limits are now active.
 
 Good:
 
-> Your plan was cancelled. Your account will keep access until the end of the current billing period.
+> Your plan was cancelled. Access remains active until the end of the current billing period.
 
 Avoid:
 
@@ -460,8 +479,9 @@ Use:
 - Confirm your Keysender email.
 - New order received.
 - Order held for review.
-- Add credit to restore fulfillment.
-- Shopify disconnected from Keysender.
+- Low inventory warning.
+- Payment failed.
+- Shopify disconnected.
 - Your API token was created.
 
 Avoid:
@@ -471,6 +491,7 @@ Avoid:
 - We need your attention.
 - Something went wrong.
 - Your Keysender account needs help.
+- Low inventory warning for {{sku}}, when the SKU is already in the details block.
 
 ## Button tone
 
@@ -481,10 +502,10 @@ Use:
 - Reset password.
 - Confirm email.
 - View order.
+- Add inventory.
 - Add credit.
 - Update payment method.
 - Reconnect channel.
-- View inventory.
 - Review token.
 - Manage plan.
 
@@ -493,12 +514,12 @@ Avoid:
 - Click here.
 - Learn more.
 - Proceed.
-- Continue, unless the next step is obvious.
-- Fix issue, unless the issue is named nearby.
+- Continue.
+- Fix issue.
 
 ## Footer support tone
 
-Support directions should be short.
+Support directions should be short and used only when needed.
 
 Use:
 
@@ -506,7 +527,7 @@ Use:
 
 Use for security emails:
 
-> If you did not request this, secure your account now.
+> If this was not you, secure your account now.
 
 Avoid:
 
@@ -528,17 +549,17 @@ Rules:
 
 Good:
 
-> Your wallet balance is running low. Add credit to avoid interrupted fulfillment.
+> Your wallet balance is low. Add credit to avoid interrupted fulfillment.
 
 Avoid:
 
-> Your wallet balance is running low — add credit soon!
+> Your wallet balance is low — add credit soon!
 
 ## Final tone standard
 
 Every Keysender transactional email should feel like this:
 
-> This happened.
-> Here is what it means.
-> Do this if action is needed.
-> Confirm the result or wait for the next update.
+> One problem.
+> One solution.
+> Only the details needed.
+> One next result.

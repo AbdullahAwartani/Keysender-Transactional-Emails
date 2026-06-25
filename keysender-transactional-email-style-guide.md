@@ -1,62 +1,176 @@
 # Keysender Transactional Email Style Guide
 
-This guide defines how Keysender transactional emails should be written and structured. It is based on the Keysender support article style, but adjusted for short, automated email replies and system notifications.
+This guide defines how Keysender transactional emails should be written, structured, and reviewed. It is based on the Keysender support writing style, but adjusted for automated emails that need to be shorter, faster to scan, and less repetitive.
 
-Transactional emails should be clear, direct, and easy to scan. Each email should help the recipient understand what happened, what they need to do, and what happens next.
+Transactional emails should tell the recipient:
+
+> What happened.
+> What matters.
+> What to do.
+> What happens next.
+
+Do not repeat the same issue, SKU, order ID, account, or status in multiple places unless it is required for clarity.
 
 ## Core email rule
 
-Every transactional email should move from status to action quickly.
+Every transactional email should move from problem to solution quickly.
 
-Do:
+Use this pattern:
 
-- Use a clear subject line.
-- State the status in the first sentence.
-- Keep the email short.
-- Use one primary action.
-- Use one primary button when action is needed.
-- Include important details in a short list or compact block.
-- Tell the recipient what happens next.
-- End with a short support direction only when needed.
+```md
+Problem: [What happened.]
+Solution: [What the recipient should do.]
+Result: [What changes after the action is complete.]
+```
 
-Do not:
+Example:
 
-- Add long explanations.
-- Add marketing copy.
-- Add unrelated product promotion.
-- Add symptoms sections.
-- Add common causes sections.
-- Add related articles.
-- Add long support handoff lists.
-- Use marketplace as a catch-all for every connected channel.
-- Expose internal fraud rules, automation logic, or review thresholds.
+```md
+Problem: Inventory is running low for one SKU.
+Solution: Add more codes.
+Result: Fulfillment can continue before stock reaches zero.
+```
 
-## Standard email structure
+## No-repetition rule
 
-Use this structure for most transactional emails.
+Each important detail should appear once in the main email body.
+
+Do not repeat the same item in the header, alert card, intro, detail card, detail table, and footer.
+
+### Detail usage limits
+
+Use each detail only where it is most useful:
+
+| Detail | Use it where | Do not repeat it in |
+|---|---|---|
+| Problem/status | Header or alert line. | Every paragraph and detail row. |
+| SKU | Details block. | Header, intro, alert, and multiple cards. |
+| Order ID | Details block. | Header and intro unless the email is only about one order. |
+| Account name | Details block or footer context. | Hero cards and body copy unless needed. |
+| Connected channel | Details block. | Body copy unless it changes the action. |
+| Action | Button and one sentence. | Header, alert, intro, and footer. |
+
+Good:
+
+```md
+## Header
+
+Inventory is running low
+
+## Body
+
+Add more codes to keep fulfillment running.
+
+## Details
+
+- SKU: {{sku}}.
+- Current stock: {{current_inventory}}.
+- Low stock limit: {{low_stock_limit}}.
+
+## Primary action
+
+Add inventory
+```
+
+Avoid:
+
+```md
+## Header
+
+Low inventory for {{sku}}
+
+## Alert
+
+Low inventory warning for {{sku}}.
+
+## Body
+
+Inventory is low for {{sku}}. Add inventory for {{sku}} because inventory is low.
+
+## Details
+
+- SKU: {{sku}}.
+- Status: Low inventory.
+- Message: Inventory is low for {{sku}}.
+```
+
+## Space-saving rule
+
+Use the shortest structure that gives the recipient enough information.
+
+Do not include a large details card when the email only needs one or two fields.
+
+Do not include both summary cards and a full details table if they contain the same information.
+
+Do not include a support line unless the recipient may need help after taking the action.
+
+## Recommended email structures
+
+### Simple confirmation email
+
+Use this when no action is needed.
 
 ```md
 # [Email topic]
 
-**Subject:** [Short status-based subject]
-
-**Preheader:** [One short sentence that completes the subject]
+**Subject:** [What happened]
+**Preheader:** [Short confirmation sentence.]
 
 ## Header
 
-[Clear status or action headline.]
+[Confirmed status.]
 
 ## Body
 
-[State what happened in 1 or 2 short sentences.]
+[One sentence confirming what happened.]
 
-[State what the recipient needs to do, if action is needed.]
+No action is needed.
+```
+
+Example:
+
+```md
+# Integration Connected
+
+**Subject:** Shopify connected to Keysender
+**Preheader:** Keysender can now sync orders and inventory for this channel.
+
+## Header
+
+Your integration is connected
+
+## Body
+
+Shopify is connected to Keysender. Orders and inventory can now sync for this channel.
+
+No action is needed.
+```
+
+### Action-required email
+
+Use this when the recipient must act to prevent or restore service.
+
+```md
+# [Email topic]
+
+**Subject:** [Problem or action]
+**Preheader:** [Why the action matters.]
+
+## Header
+
+[Problem status.]
+
+## Body
+
+[One sentence explaining the problem.]
+
+[One sentence giving the required action.]
 
 ## Details
 
-- [Important detail.]
-- [Important detail.]
-- [Important detail.]
+- [Most important field.]
+- [Second important field.]
+- [Third important field, only if needed.]
 
 ## Primary action
 
@@ -64,159 +178,133 @@ Use this structure for most transactional emails.
 
 ## What happens next
 
-[State the result, next update, or consequence in 1 or 2 short sentences.]
-
-## Footer support line
-
-[Use only if needed.]
+[Result after action or consequence if no action is taken.]
 ```
 
-## Short email structure
-
-Use this for simple confirmations.
+Example:
 
 ```md
-# [Email topic]
+# Payment Failed
 
-**Subject:** [Confirmation subject]
-
-**Preheader:** [Short confirmation sentence.]
+**Subject:** Payment failed
+**Preheader:** Update your payment method to keep your plan active.
 
 ## Header
 
-[Confirmation headline.]
+Your payment failed
 
 ## Body
 
-[Confirm what happened.]
+Keysender could not complete the latest payment.
 
-No action is needed.
-```
-
-## Action-required email structure
-
-Use this when the recipient must act to restore or continue service.
-
-```md
-# [Email topic]
-
-**Subject:** [Action-based subject]
-
-**Preheader:** [State why action is needed.]
-
-## Header
-
-[Status headline.]
-
-## Body
-
-[State what happened.]
-
-[State the required action.]
+Update your payment method or retry the payment.
 
 ## Details
 
-- Account: [value].
-- Connected channel: [value].
-- SKU or order: [value].
-- Status: [value].
+- Account: {{companyname}}.
+- Amount: {{payment_amount}}.
+- Status: Payment failed.
 
 ## Primary action
 
-[Action button]
+Update payment method
 
 ## What happens next
 
-[State what will work again or what stays limited until the action is complete.]
+Your plan stays active after the payment is completed. Account access or billing features may stay limited if the payment is not resolved.
 ```
 
-## Review or hold email structure
+### Review or hold email
 
 Use this for fraud review, code review, order hold, or low-inventory hold emails.
 
 ```md
 # [Email topic]
 
-**Subject:** [Order or code held status]
-
-**Preheader:** [Short sentence explaining the hold.]
+**Subject:** [Held item]
+**Preheader:** [What will happen next.]
 
 ## Header
 
-[Held status headline.]
+[Held status.]
 
 ## Body
 
-[State what is held and why at a high level.]
+[One sentence explaining what is held.]
 
-[State whether action is needed.]
+[One sentence explaining whether action is needed.]
 
 ## Details
 
-- Order ID: [value].
-- SKU: [value].
-- Connected channel: [value].
-- Status: [value].
+- [Order ID or SKU.]
+- [Connected channel, if needed.]
+- [Status.]
+
+## Primary action
+
+[Use only if the recipient must act.]
 
 ## What happens next
 
-[State when Keysender will update the order or what the vendor must do.]
+[Review result, release condition, or vendor action.]
 ```
 
 ## Subject line rules
 
-Subject lines should be specific and short.
+Subject lines should be short, specific, and status-based.
 
 Rules:
 
 - Put the status or action first.
-- Use Keysender when the recipient may not recognize the sender.
 - Keep the subject under 60 characters when possible.
-- Use sentence case.
+- Use Keysender only when the recipient may not recognize the sender.
+- Do not include every detail.
+- Do not repeat the SKU if it appears in the detail block.
 - Avoid vague urgency.
 - Avoid exclamation marks.
 
 Good:
 
-- Reset your Keysender password.
-- Confirm your Keysender email.
-- New order received.
-- Order dispatched.
+- Low inventory warning.
+- Payment failed.
+- Shopify disconnected.
 - Order held for review.
 - Add credit to restore fulfillment.
-- Payment failed.
-- Shopify disconnected from Keysender.
 - Your API token was created.
 - Your plan was upgraded.
 
 Avoid:
 
+- Low inventory warning for {{sku}}.
+- Low inventory for {{sku}} needs inventory added.
 - Important update.
-- Action required.
 - Something went wrong.
 - We need your attention.
-- Great news!
-
-Use **Action required** only when service is blocked or a required account step is needed.
+- Action required, unless service is blocked.
 
 ## Preheader rules
 
-The preheader should complete the subject, not repeat it.
+The preheader should add context, not repeat the subject.
 
 Rules:
 
 - Use one sentence.
 - Keep it short.
-- State the status, action, or next result.
+- State the action or result.
+- Do not repeat the exact subject line.
 - Do not add marketing copy.
 
 Good:
 
-> Add credit now to keep order fulfillment running.
+> Add more codes to avoid interrupted fulfillment.
 
 Good:
 
-> Reconnect the channel to restart order and inventory sync.
+> Update your payment method to keep your plan active.
+
+Avoid:
+
+> Low inventory warning for your low inventory SKU.
 
 Avoid:
 
@@ -224,25 +312,21 @@ Avoid:
 
 ## Header rules
 
-Headers should be direct and status-based.
+Headers should name the status once.
 
 Use:
 
-- Reset your password.
-- Confirm your email.
-- Your order was received.
+- Inventory is running low.
+- Your payment failed.
+- Your integration is disconnected.
 - Your order was dispatched.
 - This order is held for review.
-- Inventory is running low.
 - Your wallet balance is low.
-- Your integration is connected.
-- Your integration is disconnected.
-- Your plan was upgraded.
 
 Avoid:
 
-- Good news.
-- Heads up.
+- Low inventory warning for {{sku}}.
+- Your {{sku}} inventory is low and needs inventory.
 - Important information.
 - We have an update for you.
 
@@ -253,20 +337,24 @@ The body should explain only what the recipient needs to know.
 Rules:
 
 - Start with the status.
-- Use short sentences.
-- Keep the first paragraph to 1 or 2 sentences.
-- Use a second short paragraph only when needed.
-- Do not explain causes unless the cause is customer-visible and useful.
+- Give the action in the next sentence.
+- Keep the body to 2 short paragraphs.
+- Do not repeat fields already shown in the details block.
+- Do not explain causes unless the cause is customer-visible and helps the recipient act.
 - Do not include internal logic.
 - Do not add apology language unless Keysender caused a clear issue and the apology is approved.
 
 Good:
 
-> Your payment failed. Update your payment method to keep your plan active.
+> Inventory is running low. Add more codes to keep fulfillment running.
 
 Good:
 
-> Inventory is out of stock for this SKU. Add inventory to restart fulfillment for new orders.
+> Your payment failed. Update your payment method or retry the payment.
+
+Avoid:
+
+> Inventory is running low for this SKU. The SKU has low inventory and may run out of inventory soon, so add inventory to the SKU.
 
 Avoid:
 
@@ -274,32 +362,55 @@ Avoid:
 
 ## Detail block rules
 
-Use a detail block when the email includes order, SKU, account, integration, or billing information.
+Use a detail block when the email includes order, SKU, account, integration, inventory, billing, or token information.
 
 Rules:
 
-- Use bullets for short details.
-- Keep labels consistent.
-- Use one detail per bullet.
+- Use only the fields needed for the recipient to identify the issue.
+- Use one detail per row or bullet.
 - Do not include empty fields.
 - Do not include internal IDs unless they are customer-visible.
-- Put a blank line before the bullet list.
+- Do not include a "Message" row if the message repeats the header or body.
+- Do not include a "Status" row if the status is already clear from the header, unless status is needed for records.
+- Keep labels consistent across emails.
+
+Recommended maximum:
+
+- 3 detail rows for simple emails.
+- 5 detail rows for order, billing, or integration emails.
+- 6 detail rows only when each field is necessary.
 
 Good:
 
 ```md
 ## Details
 
-- Order ID: 123456.
-- SKU: GAME-KEY-001.
-- Connected channel: Shopify.
-- Status: Held for review.
+- SKU: {{sku}}.
+- Current stock: {{current_inventory}}.
+- Low stock limit: {{low_stock_limit}}.
+```
+
+Good:
+
+```md
+## Details
+
+- Account: {{companyname}}.
+- Amount: {{payment_amount}}.
+- Status: Payment failed.
 ```
 
 Avoid:
 
 ```md
-Order ID: 123456, SKU: GAME-KEY-001, connected channel: Shopify, internal fraud queue: FR-92.
+## Details
+
+- SKU: {{sku}}.
+- Account: {{companyname}}.
+- Email: {{email}}.
+- Status: Low inventory.
+- Message: Inventory is running low.
+- Alert: Add inventory before fulfillment is interrupted.
 ```
 
 ## Button rules
@@ -311,7 +422,7 @@ Rules:
 - Use an action verb.
 - Keep button text short.
 - Do not use more than one primary button.
-- Add a secondary link only when it is necessary.
+- Add a secondary link only when necessary.
 - Do not use vague labels.
 
 Good button labels:
@@ -319,10 +430,10 @@ Good button labels:
 - Reset password.
 - Confirm email.
 - View order.
+- Add inventory.
 - Add credit.
 - Update payment method.
 - Reconnect channel.
-- View inventory.
 - Review token.
 - Manage plan.
 
@@ -330,22 +441,62 @@ Avoid:
 
 - Click here.
 - Learn more.
-- Continue.
 - Proceed.
-- Fix now, unless the issue is named nearby.
+- Continue.
+- Fix now.
 
 ## CTA placement
 
-Place the primary action after the short explanation and before the next-step text.
+Place the primary action after the short explanation and details.
 
-Good order:
+Best order:
 
 1. Status.
 2. Required action.
-3. Primary button.
-4. What happens next.
+3. Key details.
+4. Primary button.
+5. What happens next.
 
-Avoid putting the button before the recipient understands why the action matters.
+Do not place the button before the recipient understands the issue.
+
+## What happens next rules
+
+Use this section to explain the result or consequence.
+
+Rules:
+
+- Use 1 or 2 short sentences.
+- Do not repeat the details.
+- Say what changes after the action is complete.
+- Say what stays limited only when it matters.
+
+Good:
+
+> If stock reaches zero, new orders for this SKU may stay unfulfilled until inventory is added.
+
+Good:
+
+> Your plan stays active after the payment is completed.
+
+Avoid:
+
+> This email is being sent because the issue may affect your account and you should take action to avoid possible service interruptions.
+
+## Support line rules
+
+Only include a support line when the recipient may need help after taking the action.
+
+Good:
+
+> If this does not look right, submit a claim so Keysender Support can review it.
+
+Good for security:
+
+> If this was not you, secure your account now.
+
+Avoid:
+
+> If you have any questions, concerns, feedback, or additional details, please do not hesitate to reach out to our dedicated support team.
 
 ## Markdown rendering rules
 
@@ -369,30 +520,14 @@ Correct:
 ```md
 ## Details
 
-- Order ID: 123456.
-- SKU: GAME-KEY-001.
+- Order ID: {{order_id}}.
+- SKU: {{sku}}.
 - Status: Dispatched.
-```
-
-Wrong:
-
-```md
-## Details
-* Order ID: 123456
-* SKU: GAME-KEY-001
-* Status: Dispatched
 ```
 
 ### Numbered lists
 
 Avoid numbered lists in transactional emails unless the email gives a short sequence of steps.
-
-When needed:
-
-- Put a blank line before the numbered list.
-- Start each item with a number, a period, and a space.
-- Keep each step short.
-- Do not use `Step 1:`.
 
 Correct:
 
@@ -402,7 +537,7 @@ Correct:
 3. Complete the payment.
 ```
 
-Wrong:
+Avoid:
 
 ```md
 Step 1: Open Billing. Step 2: Add credit. Step 3: Pay.
@@ -410,560 +545,537 @@ Step 1: Open Billing. Step 2: Add credit. Step 3: Pay.
 
 ## Punctuation rules
 
-Punctuation must be clean so emails render correctly and read clearly.
+Punctuation must keep emails clear and easy to render.
 
-### Periods
+Rules:
 
-Use periods at the end of full sentences.
+- Use periods at the end of full sentences.
+- Use a colon only before a list or direct explanation.
+- Do not use semicolons in email body copy.
+- Do not use em dashes.
+- Do not use ellipses.
+- Do not use exclamation marks.
+- Do not stack punctuation.
+- Avoid parentheses unless they prevent confusion.
 
-Correct:
-
-> Your order was dispatched.
-
-Wrong:
-
-> Your order was dispatched
-
-### Colons
-
-Use a colon only when introducing a list, example, or direct explanation.
-
-Correct:
-
-```md
-The order is held for review:
-
-- Order ID: 123456.
-- SKU: GAME-KEY-001.
-```
-
-Wrong:
-
-> Open Billing: and add credit.
-
-### Semicolons
-
-Do not use semicolons in transactional email body copy. Use a period instead.
-
-Correct:
-
-> Add credit to restore fulfillment. New orders stay limited until credit is added.
-
-Wrong:
-
-> Add credit to restore fulfillment; new orders stay limited until credit is added.
-
-### Commas
-
-Use commas only when they make the sentence easier to read.
-
-Correct:
+Good:
 
 > After the payment is processed, your wallet balance should update.
 
-Wrong:
-
-> After the payment is processed your wallet balance should update.
-
-### Quotation marks
-
-Use quotation marks only for exact UI labels, messages, or errors.
-
-Correct:
-
-> If you see "Connection failed," reconnect the channel.
-
-Avoid quotation marks around normal product terms.
-
-### Parentheses
-
-Avoid parentheses unless they prevent confusion.
-
-Correct:
-
-> This link expires in 30 minutes.
-
 Avoid:
 
-> This link expires soon (usually in 30 minutes).
-
-### Exclamation marks
-
-Do not use exclamation marks in transactional emails.
-
-Correct:
-
-> Your integration is connected.
-
-Wrong:
-
-> Your integration is connected!
-
-### Em dashes and ellipses
-
-Do not use em dashes or ellipses.
-
-Correct:
-
-> Reconnect Shopify. This restarts order sync.
-
-Wrong:
-
-> Reconnect Shopify — this restarts order sync.
-
-Wrong:
-
-> Reconnect Shopify... this restarts order sync.
+> Your wallet balance is running low — add credit soon!
 
 ## Email topic standards
 
-Use these standards for common Keysender transactional emails.
+Use these standards for common Keysender transactional emails. Each standard follows the same rule: state the problem once, give the solution once, then include only the details needed to identify the item.
 
 ### Reset Password Request
 
-Purpose: Help the recipient reset account access.
+Problem: A password reset was requested.
 
-Required parts:
+Solution: Reset the password using the secure link.
 
-- State that a password reset was requested.
-- Include the reset button.
-- Mention link expiry, if available.
-- Tell the recipient what to do if they did not request it.
+Required details:
+
+- Recipient email.
+- Link expiry, if available.
 
 Primary button:
 
 > Reset password
 
-Tone:
+What happens next:
 
-> Security-focused, calm, and direct.
+> The password changes after the reset is completed.
+
+Support or security line:
+
+> If you did not request this, ignore this email or secure your account.
 
 ### Sign-up Email Confirmation
 
-Purpose: Confirm the email address so the recipient can complete setup.
+Problem: The email address needs confirmation.
 
-Required parts:
+Solution: Confirm the email address.
 
-- State that confirmation is needed.
-- Include the confirmation button.
-- Mention that the account may stay limited until confirmed, if true.
+Required details:
+
+- Recipient email.
+- Account name, if needed.
 
 Primary button:
 
 > Confirm email
 
-Tone:
+What happens next:
 
-> Simple and onboarding-focused.
+> Account setup can continue after the email is confirmed.
 
 ### New Order Received
 
-Purpose: Confirm that Keysender received a new order.
+Problem: A new order was received.
 
-Required parts:
+Solution: Review the order only if action is needed.
 
-- State that the order was received.
-- Include order details.
-- State whether fulfillment is automatic or needs review.
+Required details:
+
+- Order ID.
+- Connected channel.
+- Status.
 
 Primary button:
 
 > View order
 
-Tone:
+What happens next:
 
-> Operational and calm.
+> Keysender will fulfill the order automatically unless review or inventory action is required.
 
 ### Order Dispatched
 
-Purpose: Confirm successful fulfillment.
+Problem: None. The order was fulfilled.
 
-Required parts:
+Solution: No action is needed.
 
-- State that the order was dispatched.
-- Include order details.
-- State that no action is needed, unless follow-up is required.
+Required details:
+
+- Order ID.
+- Connected channel.
+- Status.
 
 Primary button:
 
 > View order
 
-Tone:
+What happens next:
 
-> Confirming and concise.
+> The buyer can access the delivered code.
 
 ### Order Held for Fraud Review
 
-Purpose: Explain that an order is held without exposing fraud rules.
+Problem: The order is held for review.
 
-Required parts:
+Solution: Wait for review unless Keysender asks for action.
 
-- State that the order is held for review.
-- Include order details.
-- Say whether action is needed.
-- Explain what happens next.
+Required details:
+
+- Order ID.
+- Connected channel.
+- Status.
 
 Primary button:
 
 > View order
 
-Tone:
+What happens next:
 
-> Firm, neutral, and non-accusatory.
+> Keysender will update the order after review.
+
+Do not include:
+
+- Risk score.
+- Abuse logic.
+- Fraud thresholds.
+- Internal review rules.
 
 ### Order Held Due to Low Inventory
 
-Purpose: Tell the vendor that fulfillment is held because inventory is low or unavailable.
+Problem: The order cannot be fulfilled because inventory is too low or unavailable.
 
-Required parts:
+Solution: Add inventory.
 
-- State that the order is held.
-- Identify the SKU.
-- Tell the vendor to add inventory.
-- State when fulfillment can continue.
+Required details:
+
+- Order ID.
+- SKU.
+- Current stock, if available.
 
 Primary button:
 
 > Add inventory
 
-Tone:
+What happens next:
 
-> Direct and operational.
+> Fulfillment can continue after inventory is added.
 
 ### Order Sync Failed
 
-Purpose: Tell the vendor that order sync failed for a connected channel.
+Problem: Orders did not sync for a connected channel.
 
-Required parts:
+Solution: Retry sync or reconnect the channel.
 
-- State that order sync failed.
-- Identify the connected channel.
-- Tell the vendor to retry sync or reconnect the channel.
-- Explain that orders may not import until fixed.
+Required details:
+
+- Connected channel.
+- Last sync time, if available.
+- Status.
 
 Primary button:
 
 > Review sync
 
-Tone:
+What happens next:
 
-> Urgent but not alarming.
+> Orders may not import until sync is restored.
 
 ### Low Inventory Warning
 
-Purpose: Warn the vendor before fulfillment is interrupted.
+Problem: Inventory is running low.
 
-Required parts:
+Solution: Add more codes.
 
-- State that inventory is running low.
-- Identify the SKU.
-- Tell the vendor to add inventory.
-- State that fulfillment may be interrupted if stock reaches zero.
+Required details:
+
+- SKU.
+- Current stock.
+- Low stock limit.
 
 Primary button:
 
 > Add inventory
 
-Tone:
+What happens next:
 
-> Medium urgency and action-focused.
+> Fulfillment may be interrupted if stock reaches zero.
+
+Do not repeat:
+
+- The SKU outside the details block unless there is no details block.
+- The phrase "low inventory" in every section.
+- A message row that repeats the body.
 
 ### Inventory Out of Stock
 
-Purpose: Tell the vendor that fulfillment is blocked for a SKU.
+Problem: Inventory is out of stock.
 
-Required parts:
+Solution: Add inventory.
 
-- State that inventory is out of stock.
-- Identify the SKU.
-- Tell the vendor to add inventory.
-- State that new orders may stay unfulfilled until inventory is added.
+Required details:
+
+- SKU.
+- Product name, if available.
+- Connected channel, if affected.
 
 Primary button:
 
 > Add inventory
 
-Tone:
+What happens next:
 
-> High urgency and direct.
+> New orders may stay unfulfilled until inventory is added.
 
 ### Inventory Sync Failed
 
-Purpose: Tell the vendor that inventory did not sync.
+Problem: Inventory did not sync.
 
-Required parts:
+Solution: Retry sync or reconnect the channel.
 
-- State that inventory sync failed.
-- Identify the connected channel or SKU.
-- Tell the vendor to retry sync or reconnect the channel.
-- State what may be affected.
+Required details:
+
+- Connected channel.
+- SKU, if only one SKU is affected.
+- Last sync time, if available.
 
 Primary button:
 
 > Review inventory sync
 
-Tone:
+What happens next:
 
-> Operational and direct.
+> Stock levels may not update until sync is restored.
 
 ### Wallet Running Low
 
-Purpose: Warn the vendor before credits run out.
+Problem: Wallet balance is low.
 
-Required parts:
+Solution: Add credit.
 
-- State that the wallet balance is low.
-- Include current balance, if available.
-- Tell the vendor to add credit.
-- State that fulfillment may be interrupted if credits run out.
+Required details:
+
+- Current balance.
+- Low balance limit, if available.
+- Account.
 
 Primary button:
 
 > Add credit
 
-Tone:
+What happens next:
 
-> Medium urgency and firm.
+> Fulfillment may be interrupted if credits run out.
 
 ### Out of Credits
 
-Purpose: Tell the vendor that account activity or fulfillment is blocked.
+Problem: The account is out of credits.
 
-Required parts:
+Solution: Add credit.
 
-- State that the account is out of credits.
-- Tell the vendor to add credit.
-- State what is limited until credits are added.
+Required details:
+
+- Account.
+- Current balance.
+- Status.
 
 Primary button:
 
 > Add credit
 
-Tone:
+What happens next:
 
-> High urgency and firm.
+> Fulfillment or account actions stay limited until credits are added.
 
 ### Payment Failed
 
-Purpose: Tell the vendor that billing failed and what to do.
+Problem: Payment failed.
 
-Required parts:
+Solution: Update the payment method or retry payment.
 
-- State that payment failed.
-- Tell the vendor to update the payment method or retry payment.
-- State what may stay limited or at risk.
+Required details:
+
+- Account.
+- Amount, if available.
+- Payment method, only if safe.
+- Status.
 
 Primary button:
 
 > Update payment method
 
-Tone:
+What happens next:
 
-> Firm and billing-focused.
+> Plan access or billing actions may stay limited until payment is completed.
 
 ### Integration Connected
 
-Purpose: Confirm successful connection.
+Problem: None. The integration is connected.
 
-Required parts:
+Solution: No action is needed.
 
-- State that the integration is connected.
-- Identify the connected channel.
-- State what Keysender can now sync or manage.
+Required details:
+
+- Connected channel.
+- Account.
+- Status.
 
 Primary button:
 
 > View integration
 
-Tone:
+What happens next:
 
-> Confirming and concise.
+> Keysender can sync orders and inventory for this channel.
 
 ### Integration Disconnected
 
-Purpose: Tell the vendor that a connection is broken.
+Problem: The integration is disconnected.
 
-Required parts:
+Solution: Reconnect the channel.
 
-- State that the integration is disconnected.
-- Identify the connected channel.
-- Tell the vendor to reconnect it.
-- State what may be affected.
+Required details:
+
+- Connected channel.
+- Account.
+- Status.
 
 Primary button:
 
 > Reconnect channel
 
-Tone:
+What happens next:
 
-> High urgency and direct.
+> Orders and inventory may not sync until the channel is reconnected.
 
 ### Platform Token Disconnected
 
-Purpose: Tell the vendor that channel authentication is no longer active.
+Problem: The platform token is disconnected.
 
-Required parts:
+Solution: Reconnect or renew access.
 
-- State that the platform token is disconnected.
-- Identify the connected channel.
-- Tell the vendor to reconnect or renew access.
-- State what sync or fulfillment may be affected.
+Required details:
+
+- Connected channel.
+- Account.
+- Status.
 
 Primary button:
 
 > Reconnect channel
 
-Tone:
+What happens next:
 
-> Direct and security-aware.
+> Sync and fulfillment may be affected until access is restored.
 
 ### Token Expiring Soon
 
-Purpose: Warn the vendor before authentication expires.
+Problem: The platform token expires soon.
 
-Required parts:
+Solution: Renew the token.
 
-- State that the token expires soon.
-- Include the expiration date, if available.
-- Tell the vendor to renew or reconnect.
-- State what may happen after expiry.
+Required details:
+
+- Connected channel.
+- Expiration date.
+- Account.
 
 Primary button:
 
 > Renew token
 
-Tone:
+What happens next:
 
-> Medium urgency and preventive.
+> The channel may disconnect if the token expires.
 
 ### New API Token
 
-Purpose: Notify the vendor that a new API token was created.
+Problem: A new API token was created.
 
-Required parts:
+Solution: Review it only if it was not expected.
 
-- State that a new token was created.
-- Include token name or last characters, if safe and available.
-- Say what to do if this was not expected.
+Required details:
+
+- Token name.
+- Created time.
+- Last characters, if safe.
 
 Primary button:
 
 > Review API tokens
 
-Tone:
+What happens next:
 
-> Security-focused and calm.
+> No action is needed if this was expected.
+
+Do not include:
+
+- Full API token.
+- Full secret.
+- Internal authentication data.
 
 ### Code Rejected and Held
 
-Purpose: Tell the vendor that a code was rejected and held for review.
+Problem: A code was rejected and held.
 
-Required parts:
+Solution: Review or replace the code if action is required.
 
-- State that the code was rejected and held.
-- Identify the SKU or upload batch.
-- Tell the vendor what action is needed, if any.
-- Do not expose internal validation logic.
+Required details:
+
+- SKU.
+- Upload batch, if available.
+- Status.
 
 Primary button:
 
 > Review code
 
-Tone:
+What happens next:
 
-> Firm and operational.
+> Held codes cannot be used for fulfillment until resolved.
+
+Do not include:
+
+- Internal validation logic.
+- Exploit details.
 
 ### Code Is Not Unique
 
-Purpose: Tell the vendor that a duplicate code was detected.
+Problem: A duplicate code was detected.
 
-Required parts:
+Solution: Replace or remove the duplicate.
 
-- State that the code is not unique.
-- Identify the SKU or upload batch.
-- Tell the vendor to replace or remove the duplicate.
-- State that duplicate codes cannot be used for fulfillment.
+Required details:
+
+- SKU.
+- Upload batch, if available.
+- Status.
 
 Primary button:
 
 > Review inventory
 
-Tone:
+What happens next:
 
-> Firm and clear.
+> Duplicate codes cannot be used for fulfillment.
 
 ### Plan Created
 
-Purpose: Confirm a new plan.
+Problem: None. The plan was created.
 
-Required parts:
+Solution: No action is needed unless setup remains incomplete.
 
-- State that the plan was created.
-- Include plan name.
-- State when the plan starts.
+Required details:
+
+- Plan name.
+- Start date.
+- Account.
 
 Primary button:
 
 > Manage plan
 
-Tone:
+What happens next:
 
-> Confirming and concise.
+> The plan is active from the listed start date.
 
 ### Plan Upgrade
 
-Purpose: Confirm a successful upgrade.
+Problem: None. The plan was upgraded.
 
-Required parts:
+Solution: No action is needed.
 
-- State that the plan was upgraded.
-- Include new plan name.
-- State when new limits or pricing apply.
+Required details:
+
+- New plan.
+- Effective date.
+- Account.
 
 Primary button:
 
 > Manage plan
 
-Tone:
+What happens next:
 
-> Clear and confirming.
+> New limits or pricing apply from the effective date.
 
 ### Plan Downgrade
 
-Purpose: Confirm a downgrade.
+Problem: None. The plan was downgraded.
 
-Required parts:
+Solution: Review limits only if needed.
 
-- State that the plan was downgraded.
-- Include new plan name.
-- State when changes apply.
-- Mention any limits that will change, if needed.
+Required details:
+
+- New plan.
+- Effective date.
+- Account.
 
 Primary button:
 
 > Manage plan
 
-Tone:
+What happens next:
 
-> Clear and neutral.
+> New limits apply from the effective date.
 
 ### Plan Cancelled
 
-Purpose: Confirm cancellation.
+Problem: The plan was cancelled.
 
-Required parts:
+Solution: Manage the plan only if cancellation was not intended.
 
-- State that the plan was cancelled.
-- State when access ends or what remains active.
-- Avoid emotional or marketing language.
+Required details:
+
+- Plan name.
+- Access end date.
+- Account.
 
 Primary button:
 
 > Manage plan
 
-Tone:
+What happens next:
 
-> Neutral and clear.
+> Access remains active until the listed end date, if applicable.
 
 ## Public content limits
 
@@ -982,37 +1094,34 @@ Do not include:
 - Exact automation logic for fraud or abuse decisions.
 - Full API secrets or complete tokens.
 - Full payment card numbers.
+- Full bank details.
 
 ## Email review checklist
 
 Before using a transactional email, confirm:
 
 - The subject line is clear and status-based.
-- The preheader adds useful context.
+- The preheader adds new context.
 - The first sentence states what happened.
 - The required action is clear.
+- The problem appears once.
+- The action appears once.
+- The SKU, order ID, account, or channel is not repeated unnecessarily.
 - There is only one primary action.
 - The button label uses a direct verb.
+- The details block includes only necessary fields.
+- The email does not include a repeated message row.
 - The email does not overexplain.
-- The email does not include unrelated marketing copy.
+- The email does not include marketing copy.
 - The email does not expose internal rules or unsafe details.
-- The email uses the correct channel term.
-- The email uses Keysender product terms consistently.
-- Bullet lists have a blank line before them.
-- Bullets use hyphens, not asterisks.
-- Every full sentence has correct punctuation.
-- Colons introduce lists or explanations correctly.
-- Semicolons are not used in body copy.
-- The email does not use em dashes.
-- The email does not use ellipses.
-- The email does not use exclamation marks.
 - The support direction is short and only included when needed.
+- Bullets and punctuation render correctly.
 
 ## Final email standard
 
 Every Keysender transactional email should feel like this:
 
-> This happened.
-> This is the detail that matters.
-> Do this, if action is needed.
-> This is what happens next.
+> Problem.
+> Solution.
+> Details needed to identify it.
+> Result.
